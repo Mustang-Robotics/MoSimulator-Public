@@ -56320,6 +56320,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8653486304075699330}
     m_Modifications:
+    - target: {fileID: -4756109772135165399, guid: 96adc4350dc09d942b6bf56af73710ca,
+        type: 3}
+      propertyPath: gamePieceData
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -56425,6 +56430,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8653486304075699330}
     m_Modifications:
+    - target: {fileID: -4756109772135165399, guid: 96adc4350dc09d942b6bf56af73710ca,
+        type: 3}
+      propertyPath: gamePieceData
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -56530,6 +56540,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8653486304075699330}
     m_Modifications:
+    - target: {fileID: -4756109772135165399, guid: 96adc4350dc09d942b6bf56af73710ca,
+        type: 3}
+      propertyPath: gamePieceData
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -56635,6 +56650,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8653486304075699330}
     m_Modifications:
+    - target: {fileID: -4756109772135165399, guid: 96adc4350dc09d942b6bf56af73710ca,
+        type: 3}
+      propertyPath: gamePieceData
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -56740,6 +56760,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8653486304075699330}
     m_Modifications:
+    - target: {fileID: -4756109772135165399, guid: 96adc4350dc09d942b6bf56af73710ca,
+        type: 3}
+      propertyPath: gamePieceData
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -56845,6 +56870,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8653486304075699330}
     m_Modifications:
+    - target: {fileID: -4756109772135165399, guid: 96adc4350dc09d942b6bf56af73710ca,
+        type: 3}
+      propertyPath: gamePieceData
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -56950,6 +56980,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8653486304075699330}
     m_Modifications:
+    - target: {fileID: -4756109772135165399, guid: 96adc4350dc09d942b6bf56af73710ca,
+        type: 3}
+      propertyPath: gamePieceData
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -57325,6 +57360,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8653486304075699330}
     m_Modifications:
+    - target: {fileID: -4756109772135165399, guid: 96adc4350dc09d942b6bf56af73710ca,
+        type: 3}
+      propertyPath: gamePieceData
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2116744966734417380, guid: 96adc4350dc09d942b6bf56af73710ca,
         type: 3}
       propertyPath: m_LocalPosition.x

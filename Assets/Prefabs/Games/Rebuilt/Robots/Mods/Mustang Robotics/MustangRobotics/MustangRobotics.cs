@@ -16,6 +16,13 @@ public class MustangRobotics : RebuiltRobotBase
     // Mechanism values: add serialized angles, distances, and speeds here.
 
     // Runtime state: add target positions, toggles, and the auto-aim controller here.
+    
+    [Header("Rollers")]
+    [SerializeField] private RollerGroup intakeRollers;
+    [SerializeField] private RollerGroup intakeReverseRollers;
+    [SerializeField] private RollerGroup indexerRollers;
+    [SerializeField] private RollerGroup launcherRollers;
+    [SerializeField] private RollerGroup launcherReverseRollers;
 
     protected override void Init()
     {
@@ -40,11 +47,27 @@ public class MustangRobotics : RebuiltRobotBase
     {
         // TODO: Read IntakeAction / StowAction and control deployment and rollers.
         // Call WobbleIntake() here if the mechanism supports it.
+
+        if (!IntakeAction) {
+            intakeRollers.Stop();
+            intakeReverseRollers.Stop();
+        }
     }
 
     private void Hopper()
     {
         // TODO: Choose the hopper target and indexer behavior.
+        
+        if (WantsToShoot())
+        {
+            // Optionally also check: && launcherRollers.AtSpeed()
+            // If you leave this empty, indexerRollers will run at its Inspector RPM.
+            // Or call indexerRollers.SetRpm(indexerRpm);
+        }
+        else
+        {
+            indexerRollers.Stop(); // or indexerRollers.FlipRpm() to hold fuel back
+        }
     }
 
     private void HandleAutoAim()
@@ -56,6 +79,21 @@ public class MustangRobotics : RebuiltRobotBase
     {
         // TODO: Gate feeding on shooting inputs and alignment; set flywheel / hood targets.
         // Call SetInterpMap() when selecting the shot's interpolation maps.
+        
+        if (!WantsToShoot())
+        {
+            launcherRollers.Stop(); // or launcherRollers.SetRpm(0);
+            return;
+        }
+
+        if (ManualShoot)
+        {
+            launcherRollers.SetRpm(2400f); // fixed manual shot RPM (like CompetitiveConcept line 182)
+        }
+        // Otherwise let it run at Inspector RPM, or use FlyWheelInterpolation.Interpolate()
+        // like CompetitiveConcept lines 169-174
+        
+        
     }
 
     private void SetInterpMap()
@@ -71,5 +109,10 @@ public class MustangRobotics : RebuiltRobotBase
     private void WobbleIntake()
     {
         // TODO: Adjust the intake target to clear a jam or agitate fuel.
+    }
+    
+    private bool WantsToShoot()
+    {
+        return OuttakeAction || AutoPass || ManualShoot;
     }
 }
