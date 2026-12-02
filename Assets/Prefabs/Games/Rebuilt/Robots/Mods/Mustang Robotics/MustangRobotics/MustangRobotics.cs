@@ -129,8 +129,8 @@ public class MustangRobotics : RebuiltRobotBase
         }
         else if (WantsToShoot())
         {
-            intakeRollers.SetRpm(intakeRpm * 0.3f);
-            intakeReverseRollers.SetRpm(-intakeRpm * 0.3f);
+            intakeRollers.SetRpm(intakeRpm * 0.5f);
+            intakeReverseRollers.SetRpm(-intakeRpm * 0.5f);
 
             if (_isFeeding)
             {
@@ -199,10 +199,10 @@ public class MustangRobotics : RebuiltRobotBase
 
         float targetAngleDeg = Mathf.Atan2(dx, dz) * Mathf.Rad2Deg;
         float ffDegPerSec = 0f;
-        if (_rb != null && distSq > 0.01f)
+        if (_rb != null && distSq > 0.25f)
         {
             Vector3 v = _rb.velocity;
-            ffDegPerSec = ((dx * v.z - dz * v.x) / distSq) * Mathf.Rad2Deg;
+            ffDegPerSec = Mathf.Clamp(((dx * v.z - dz * v.x) / distSq) * Mathf.Rad2Deg, -180f, 180f);
         }
 
         _aim.Aim(targetAngleDeg, ffDegPerSec);
@@ -278,16 +278,27 @@ public class MustangRobotics : RebuiltRobotBase
         Vector3 baseTarget = GetBaseTarget(out isPass);
         if (_rb == null) return baseTarget;
 
+        Vector3 origin = flywheelInterpolation.transformOverride == null
+            ? transform.position
+            : flywheelInterpolation.transformOverride.position;
+
         Vector3 fieldVel = _rb.velocity;
         fieldVel.y = 0f;
+
+        Vector3 toBase = baseTarget - origin;
+        toBase.y = 0f;
+        float maxLead = Mathf.Max(0.5f, toBase.magnitude * 0.75f);
 
         Vector3 virtualTarget = baseTarget;
         for (int i = 0; i < 2; i++)
         {
-            float dist = Vector3.Distance(
-                flywheelInterpolation.transformOverride == null ? transform.position : flywheelInterpolation.transformOverride.position,
-                virtualTarget);
-            virtualTarget = baseTarget - fieldVel * GetTimeOfFlight(dist);
+            float dist = Vector3.Distance(origin, virtualTarget);
+            Vector3 lead = fieldVel * GetTimeOfFlight(dist);
+            if (lead.sqrMagnitude > maxLead * maxLead)
+            {
+                lead = lead.normalized * maxLead;
+            }
+            virtualTarget = baseTarget - lead;
         }
 
         return virtualTarget;
