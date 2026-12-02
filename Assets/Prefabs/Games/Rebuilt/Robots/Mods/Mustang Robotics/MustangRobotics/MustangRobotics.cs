@@ -145,8 +145,8 @@ public class MustangRobotics : RebuiltRobotBase
         else if (OuttakeAction || AutoPass)
         {
             float shooterSpeed = flywheelInterpolation.Interpolate();
-            launcherRollers.SetRpm(shooterSpeed);
-            launcherReverseRollers.SetRpm(-shooterSpeed/2);
+            launcherRollers.SetRpm(shooterSpeed/1.5f);
+            launcherReverseRollers.SetRpm(-shooterSpeed/1.5f);
         }
         
         
