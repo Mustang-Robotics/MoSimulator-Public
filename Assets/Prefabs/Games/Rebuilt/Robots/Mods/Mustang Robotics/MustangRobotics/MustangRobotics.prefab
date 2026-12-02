@@ -37794,7 +37794,6 @@ MonoBehaviour:
     Distance: 0
     Output: 0
     transformOverride: {fileID: 0}
-  aimTolerance: 4
   intakeJoint: {fileID: 1278379314673600143}
   intakePidConstants:
     kP: 3
@@ -37807,6 +37806,18 @@ MonoBehaviour:
   intakeLaunchAngle: -90
   intakeLaunchRampSpeed: 32
   intakeRpm: -3000
+  sotmSettings:
+    timeOfFlight: 0.85
+    velocityDampeningValue: 0
+    shootingDriveMultiplier: 0.2
+  tofInterpolation:
+    interpolationMap: []
+    Distance: 0
+    Output: 0
+    transformOverride: {fileID: 0}
+  minHubShotDistance: 3
+  aimTolerance: 4
+  aimHoldTolerance: 8
 --- !u!4 &5803838996590799883 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7705159093392549457, guid: fac5411432a8c96498487f1fffc06c74,

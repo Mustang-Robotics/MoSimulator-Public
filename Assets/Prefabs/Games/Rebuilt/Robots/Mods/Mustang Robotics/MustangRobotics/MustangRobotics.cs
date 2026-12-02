@@ -1,39 +1,25 @@
 using Games.Rebuilt.Components;
 using Games.Rebuilt.Robots;
+using MoSimCore.BaseClasses.GameManagement;
+using MoSimCore.Enums;
 using MoSimLib;
 using RobotFramework.Components;
 using RobotFramework.Controllers.PidSystems;
-using UnityEngine;
 using RobotFramework.Enums;
-using MoSimCore.BaseClasses.GameManagement;
-using MoSimCore.Enums;
+using UnityEngine;
 
 public class MustangRobotics : RebuiltRobotBase
 {
-    // Joints and rollers: add serialized GenericJoint / RollerGroup references here.
-
-    // PIDs: add serialized PidConstants here.
-
-    // Interpolations: add serialized RebuiltInterpolation references here.
-
-    // Mechanism values: add serialized angles, distances, and speeds here.
-
-    // Runtime state: add target positions, toggles, and the auto-aim controller here.
-    
     [Header("Rollers")]
     [SerializeField] private RollerGroup intakeRollers;
     [SerializeField] private RollerGroup intakeReverseRollers;
     [SerializeField] private RollerGroup indexerRollers;
     [SerializeField] private RollerGroup launcherRollers;
     [SerializeField] private RollerGroup launcherReverseRollers;
-    
+
     [Header("Interpolations")]
     [SerializeField] private RebuiltInterpolation flywheelInterpolation;
-    
-    [Header("Shot Readiness")]
-    private bool _isFeeding;
-    [SerializeField] private float aimTolerance = 4f;
-    
+
     [Header("Joints")]
     [SerializeField] private GenericJoint intakeJoint;
 
@@ -41,12 +27,12 @@ public class MustangRobotics : RebuiltRobotBase
     [SerializeField] private PidConstants intakePidConstants;
 
     [Header("Mechanism Values")]
-    [SerializeField] private float intakeStowedAngle = -120f; // matches prefab start rotation
-    [SerializeField] private float intakeDeployedAngle = 0f;  // original Unity down pose
+    [SerializeField] private float intakeStowedAngle = -120f;
+    [SerializeField] private float intakeDeployedAngle = 0f;
     [SerializeField] private float intakeLaunchAngle = -90f;
-    [SerializeField] private float intakeLaunchRampSpeed = 32f; 
+    [SerializeField] private float intakeLaunchRampSpeed = 32f;
     [SerializeField] private float intakeRpm = -5000f;
-    
+
     [Header("Shoot On The Move")]
     [SerializeField] private SOTMSettings sotmSettings = new()
     {
@@ -59,22 +45,21 @@ public class MustangRobotics : RebuiltRobotBase
     [SerializeField] private float minHubShotDistance = 2.436f;
 
     [Header("Shot Readiness")]
-    private bool _isFeeding;
     [SerializeField] private float aimTolerance = 4f;
     [SerializeField] private float aimHoldTolerance = 8f;
 
-    private Rigidbody _rb;
-
+    private bool _isFeeding;
     private float _targetIntakeAngle;
     private bool _intakeDeployed;
 
+    private Rigidbody _rb;
     private RebuiltAutoAimController _aim;
 
     protected override void Init()
     {
-        // TODO: Set initial PIDs, targets, and toggles; initialize interpolation maps.
-        
         _aim = GetComponent<RebuiltAutoAimController>();
+        _rb = GetComponent<Rigidbody>();
+
         if (flywheelInterpolation == null || flywheelInterpolation.interpolationMap == null || flywheelInterpolation.interpolationMap.Length == 0)
         {
             flywheelInterpolation = new RebuiltInterpolation(this, new DistanceValue[]
@@ -99,40 +84,31 @@ public class MustangRobotics : RebuiltRobotBase
 
         flywheelInterpolation.Initialize(this);
 
-        _rb = GetComponent<Rigidbody>();
-
         if (tofInterpolation != null && tofInterpolation.interpolationMap != null && tofInterpolation.interpolationMap.Length > 0)
         {
             tofInterpolation.Initialize(this);
         }
 
-// Put HandleAutoAim and Shooter BEFORE Hopper so Hopper reads this frame's compensated target & error.
         Scheduler.AddSubsystems(Intake, HandleAutoAim, Shooter, Hopper, Climber);
         Scheduler.AddProtectedSystem(UpdateJoints, UpdateDriveSpeed);
         Scheduler.AddLateRecursive(UpdatePids);
-        
+
         intakeJoint.SetPid(intakePidConstants);
         _targetIntakeAngle = intakeStowedAngle;
         _intakeDeployed = false;
-        
     }
 
     private void UpdatePids()
     {
-        // TODO: Update each joint's PID constants for live tuning.
         intakeJoint.UpdatePid(intakePidConstants);
     }
 
     private void Climber()
     {
-        // TODO: Read ClimbAction and choose the climber target.
     }
 
     private void Intake()
     {
-        // TODO: Read IntakeAction / StowAction and control deployment and rollers.
-        // Call WobbleIntake() here if the mechanism supports it.
-
         if (!_intakeDeployed)
         {
             _intakeDeployed = true;
@@ -147,14 +123,12 @@ public class MustangRobotics : RebuiltRobotBase
         }
         else if (IntakeAction)
         {
-            // Intake button always drops intake down and runs full speed (even if launching)
             _targetIntakeAngle = intakeDeployedAngle;
             intakeRollers.SetRpm(intakeRpm);
             intakeReverseRollers.SetRpm(-intakeRpm);
         }
         else if (WantsToShoot())
         {
-            // Real robot AutoLaunchDrive behavior: run intake at 30% and ramp up while feeding
             intakeRollers.SetRpm(intakeRpm * 0.3f);
             intakeReverseRollers.SetRpm(-intakeRpm * 0.3f);
 
@@ -169,7 +143,6 @@ public class MustangRobotics : RebuiltRobotBase
         }
         else
         {
-            // Drop back down after shooting and stop rollers
             _targetIntakeAngle = intakeDeployedAngle;
             intakeRollers.Stop();
             intakeReverseRollers.Stop();
@@ -188,14 +161,13 @@ public class MustangRobotics : RebuiltRobotBase
         if (ManualShoot)
         {
             _isFeeding = true;
-            // keep your existing indexerRollers.SetRpm(...) call here
             return;
         }
 
         bool isPass = IsPassShot();
         bool farEnough = isPass || flywheelInterpolation.Distance > minHubShotDistance;
         float aimErr = _aim == null ? 0f : Mathf.Abs(_aim.GetRotationError());
-        bool atSpeed = launcherRollers.AtSpeed(); // true for InteractionRoller; also supports PvffController/Flywheel
+        bool atSpeed = launcherRollers.AtSpeed();
 
         if (!_isFeeding)
         {
@@ -208,11 +180,7 @@ public class MustangRobotics : RebuiltRobotBase
                 _isFeeding = false;
         }
 
-        if (_isFeeding)
-        {
-            // keep your existing indexerRollers.SetRpm(...) call here
-        }
-        else
+        if (!_isFeeding)
         {
             indexerRollers.Stop();
         }
@@ -220,27 +188,28 @@ public class MustangRobotics : RebuiltRobotBase
 
     private void HandleAutoAim()
     {
-        // TODO: Select hub / pass targeting and request auto-aim.
-        
-        if (_aim == null) return;
+        if (_aim == null || (!OuttakeAction && !AutoPass)) return;
 
-        if (OuttakeAction && InAllianceZone())
+        Vector3 virtualTarget = GetCompensatedTarget(out _);
+        _aim.SetCustomTarget(virtualTarget);
+
+        float dx = virtualTarget.x - transform.position.x;
+        float dz = virtualTarget.z - transform.position.z;
+        float distSq = dx * dx + dz * dz;
+
+        float targetAngleDeg = Mathf.Atan2(dx, dz) * Mathf.Rad2Deg;
+        float ffDegPerSec = 0f;
+        if (_rb != null && distSq > 0.01f)
         {
-            _aim.SetDefaultMap(DefaultMap.Hub);
-            _aim.Aim();
+            Vector3 v = _rb.velocity;
+            ffDegPerSec = ((dx * v.z - dz * v.x) / distSq) * Mathf.Rad2Deg;
         }
-        else if ((OuttakeAction && !InAllianceZone()) || AutoPass)
-        {
-            _aim.SetPassMapClosest();
-            _aim.Aim();
-        }
+
+        _aim.Aim(targetAngleDeg, ffDegPerSec);
     }
 
     private void Shooter()
     {
-        // TODO: Gate feeding on shooting inputs and alignment; set flywheel / hood targets.
-        // Call SetInterpMap() when selecting the shot's interpolation maps.
-
         if (!WantsToShoot())
         {
             _isFeeding = false;
@@ -263,123 +232,64 @@ public class MustangRobotics : RebuiltRobotBase
         float shooterSpeed = flywheelInterpolation.Interpolate();
         launcherRollers.SetRpm(shooterSpeed / 1.5f);
         launcherReverseRollers.SetRpm(-shooterSpeed / 1.5f);
-        }
-        
-        
-    }
-
-    private void SetInterpMap()
-    {
-        // TODO: Select the hub / pass maps for the flywheel and hood.
-        if (InAllianceZone() && OuttakeAction)
-        {
-            flywheelInterpolation.SetDefaultMap(DefaultMap.Hub);
-        }
-        else if ((OuttakeAction && !InAllianceZone()) || AutoPass)
-        {
-            flywheelInterpolation.SetPassMapClosest();
-        }
     }
 
     private void UpdateJoints()
     {
-        // TODO: Apply the target positions chosen by the subsystems to the joints.
         if (BaseGameManager.Instance == null || BaseGameManager.Instance.IsResetting || BaseGameManager.Instance.RobotState == RobotState.Disabled)
             return;
-        
+
         if (intakeJoint == null || intakeJoint.GetRigidbody().Value == null) return;
         intakeJoint.SetTargetAngle(_targetIntakeAngle).withAxis(JointAxis.Z);
     }
 
-    private void WobbleIntake()
+    private void UpdateDriveSpeed()
     {
-        // TODO: Adjust the intake target to clear a jam or agitate fuel.
+        if (DriveController == null) return;
+        bool slowForShot = WantsToShoot() && !ManualShoot;
+        DriveController.SetDriveMp(slowForShot ? sotmSettings.shootingDriveMultiplier : 1f);
     }
-    
-    private bool WantsToShoot()
-    {
-        return OuttakeAction || AutoPass || ManualShoot;
-    }
-    
-    private bool ReadyToFeed()
-    {
-        if (!WantsToShoot()) return false;
-        if (ManualShoot) return true;
-        return _aim == null || Mathf.Abs(_aim.GetRotationError()) <= aimTolerance;
-    }
-    
+
+    private bool WantsToShoot() => OuttakeAction || AutoPass || ManualShoot;
+
     private bool IsPassShot() => AutoPass || (OuttakeAction && !InAllianceZone());
 
-private Vector3 GetBaseTarget(out bool isPass)
-{
-    isPass = IsPassShot();
-    if (isPass)
-        flywheelInterpolation.SetPassMapClosest();
-    else
-        flywheelInterpolation.SetDefaultMap(DefaultMap.Hub);
-
-    return flywheelInterpolation.GetCurrentTarget();
-}
-
-private float GetTimeOfFlight(float distance)
-{
-    if (tofInterpolation != null && tofInterpolation.interpolationMap != null && tofInterpolation.interpolationMap.Length > 0)
-        return Mathf.Max(0f, tofInterpolation.Interpolate(distance));
-
-    return Mathf.Max(0f, sotmSettings.timeOfFlight);
-}
-
-private Vector3 GetCompensatedTarget(out bool isPass)
-{
-    Vector3 baseTarget = GetBaseTarget(out isPass);
-    if (_rb == null) return baseTarget;
-
-    Vector3 fieldVel = _rb.velocity;
-    fieldVel.y = 0f;
-
-    Vector3 virtualTarget = baseTarget;
-    // 2-pass solve so TOF tracks the compensated distance
-    for (int i = 0; i < 2; i++)
+    private Vector3 GetBaseTarget(out bool isPass)
     {
-        float dist = Vector3.Distance(
-            flywheelInterpolation.transformOverride == null ? transform.position : flywheelInterpolation.transformOverride.position,
-            virtualTarget);
-        virtualTarget = baseTarget - fieldVel * GetTimeOfFlight(dist);
+        isPass = IsPassShot();
+        if (isPass)
+            flywheelInterpolation.SetPassMapClosest();
+        else
+            flywheelInterpolation.SetDefaultMap(DefaultMap.Hub);
+
+        return flywheelInterpolation.GetCurrentTarget();
     }
 
-    return virtualTarget;
-}
-
-private void HandleAutoAim()
-{
-    if (_aim == null) return;
-
-    if (!OuttakeAction && !AutoPass) return;
-
-    Vector3 virtualTarget = GetCompensatedTarget(out _);
-    _aim.SetCustomTarget(virtualTarget);
-
-    Transform aimOrigin = _aim.rotationReference != null ? _aim.rotationReference : transform;
-    float dx = virtualTarget.x - aimOrigin.position.x;
-    float dz = virtualTarget.z - aimOrigin.position.z;
-    float distSq = dx * dx + dz * dz;
-
-    float targetAngleDeg = Mathf.Atan2(dx, dz) * Mathf.Rad2Deg;
-    float ffDegPerSec = 0f;
-    if (_rb != null && distSq > 0.01f)
+    private float GetTimeOfFlight(float distance)
     {
-        Vector3 v = _rb.velocity;
-        ffDegPerSec = ((dx * v.z - dz * v.x) / distSq) * Mathf.Rad2Deg;
+        if (tofInterpolation != null && tofInterpolation.interpolationMap != null && tofInterpolation.interpolationMap.Length > 0)
+            return Mathf.Max(0f, tofInterpolation.Interpolate(distance));
+
+        return Mathf.Max(0f, sotmSettings.timeOfFlight);
     }
 
-    _aim.Aim(targetAngleDeg, ffDegPerSec);
-}
+    private Vector3 GetCompensatedTarget(out bool isPass)
+    {
+        Vector3 baseTarget = GetBaseTarget(out isPass);
+        if (_rb == null) return baseTarget;
 
-private void UpdateDriveSpeed()
-{
-    if (DriveController == null) return;
-    bool slowForShot = WantsToShoot() && !ManualShoot;
-    DriveController.SetDriveMp(slowForShot ? sotmSettings.shootingDriveMultiplier : 1f);
-}
+        Vector3 fieldVel = _rb.velocity;
+        fieldVel.y = 0f;
 
+        Vector3 virtualTarget = baseTarget;
+        for (int i = 0; i < 2; i++)
+        {
+            float dist = Vector3.Distance(
+                flywheelInterpolation.transformOverride == null ? transform.position : flywheelInterpolation.transformOverride.position,
+                virtualTarget);
+            virtualTarget = baseTarget - fieldVel * GetTimeOfFlight(dist);
+        }
+
+        return virtualTarget;
+    }
 }
