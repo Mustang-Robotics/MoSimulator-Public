@@ -23,10 +23,44 @@ public class MustangRobotics : RebuiltRobotBase
     [SerializeField] private RollerGroup indexerRollers;
     [SerializeField] private RollerGroup launcherRollers;
     [SerializeField] private RollerGroup launcherReverseRollers;
+    
+    [Header("Interpolations")]
+    [SerializeField] private RebuiltInterpolation flywheelInterpolation;
+    
+    [Header("Shot Readiness")]
+    private bool _isFeeding;
+    [SerializeField] private float aimTolerance = 4f;
+
+    private RebuiltAutoAimController _aim;
 
     protected override void Init()
     {
         // TODO: Set initial PIDs, targets, and toggles; initialize interpolation maps.
+        
+        _aim = GetComponent<RebuiltAutoAimController>();
+        if (flywheelInterpolation == null || flywheelInterpolation.interpolationMap == null || flywheelInterpolation.interpolationMap.Length == 0)
+        {
+            flywheelInterpolation = new RebuiltInterpolation(this, new DistanceValue[]
+            {
+                new() { distance = 1.000f, value = 1500f },
+                new() { distance = 2.436f, value = 2700f },
+                new() { distance = 2.516f, value = 2700f },
+                new() { distance = 2.726f, value = 2700f },
+                new() { distance = 2.876f, value = 2900f },
+                new() { distance = 3.006f, value = 3000f },
+                new() { distance = 3.306f, value = 3050f },
+                new() { distance = 3.456f, value = 3100f },
+                new() { distance = 3.676f, value = 3150f },
+                new() { distance = 3.930f, value = 3300f },
+                new() { distance = 4.056f, value = 3250f },
+                new() { distance = 4.380f, value = 3600f },
+                new() { distance = 4.710f, value = 3900f },
+                new() { distance = 4.980f, value = 4500f },
+                new() { distance = 5.130f, value = 4700f },
+            });
+        }
+
+        flywheelInterpolation.Initialize(this);
 
         Scheduler.AddSubsystems(Intake, Hopper, Shooter, HandleAutoAim, Climber);
         Scheduler.AddProtectedSystem(UpdateJoints);
@@ -56,42 +90,64 @@ public class MustangRobotics : RebuiltRobotBase
 
     private void Hopper()
     {
-        // TODO: Choose the hopper target and indexer behavior.
-        
-        if (WantsToShoot())
+        if (!WantsToShoot())
         {
-            // Optionally also check: && launcherRollers.AtSpeed()
-            // If you leave this empty, indexerRollers will run at its Inspector RPM.
-            // Or call indexerRollers.SetRpm(indexerRpm);
+            _isFeeding = false;
+            indexerRollers.Stop();
+            return;
         }
-        else
+
+        if (ManualShoot)
         {
-            indexerRollers.Stop(); // or indexerRollers.FlipRpm() to hold fuel back
+            _isFeeding = true;
+            return;
+        }
+
+        bool aligned = _aim == null || Mathf.Abs(_aim.GetRotationError()) <= aimTolerance;
+        bool farEnough = AutoPass || !InAllianceZone() || flywheelInterpolation.Distance > 2.436f;
+
+        _isFeeding = aligned && farEnough;
+        if (!_isFeeding)
+        {
+            indexerRollers.Stop();
         }
     }
 
     private void HandleAutoAim()
     {
         // TODO: Select hub / pass targeting and request auto-aim.
+        
+        if (_aim == null) return;
+
+        if (OuttakeAction && InAllianceZone())
+        {
+            _aim.SetDefaultMap(DefaultMap.Hub);
+            _aim.Aim();
+        }
+        else if ((OuttakeAction && !InAllianceZone()) || AutoPass)
+        {
+            _aim.SetPassMapClosest();
+            _aim.Aim();
+        }
     }
 
     private void Shooter()
     {
         // TODO: Gate feeding on shooting inputs and alignment; set flywheel / hood targets.
         // Call SetInterpMap() when selecting the shot's interpolation maps.
-        
-        if (!WantsToShoot())
-        {
-            launcherRollers.Stop(); // or launcherRollers.SetRpm(0);
-            return;
-        }
+
+        SetInterpMap();
 
         if (ManualShoot)
         {
-            launcherRollers.SetRpm(2400f); // fixed manual shot RPM (like CompetitiveConcept line 182)
+            launcherRollers.SetRpm(3000f);
         }
-        // Otherwise let it run at Inspector RPM, or use FlyWheelInterpolation.Interpolate()
-        // like CompetitiveConcept lines 169-174
+        else if (OuttakeAction || AutoPass)
+        {
+            float shooterSpeed = flywheelInterpolation.Interpolate();
+            launcherRollers.SetRpm(shooterSpeed);
+            launcherReverseRollers.SetRpm(-shooterSpeed/2);
+        }
         
         
     }
@@ -99,6 +155,14 @@ public class MustangRobotics : RebuiltRobotBase
     private void SetInterpMap()
     {
         // TODO: Select the hub / pass maps for the flywheel and hood.
+        if (InAllianceZone() && OuttakeAction)
+        {
+            flywheelInterpolation.SetDefaultMap(DefaultMap.Hub);
+        }
+        else if ((OuttakeAction && !InAllianceZone()) || AutoPass)
+        {
+            flywheelInterpolation.SetPassMapClosest();
+        }
     }
 
     private void UpdateJoints()
@@ -114,5 +178,12 @@ public class MustangRobotics : RebuiltRobotBase
     private bool WantsToShoot()
     {
         return OuttakeAction || AutoPass || ManualShoot;
+    }
+    
+    private bool ReadyToFeed()
+    {
+        if (!WantsToShoot()) return false;
+        if (ManualShoot) return true;
+        return _aim == null || Mathf.Abs(_aim.GetRotationError()) <= aimTolerance;
     }
 }

@@ -130,19 +130,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -424,20 +424,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
-  length: 2.657493
+  radius: 1.5
+  length: 3
   useBeltMode: 1
   beltLength: 10.655602
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -2000
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -1113,20 +1113,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
-  length: 2.657493
+  radius: 1.5
+  length: 3
   useBeltMode: 1
   beltLength: 10.6556015
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -2000
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -1192,20 +1192,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
-  length: 2.657493
+  radius: 1.5
+  length: 3
   useBeltMode: 1
   beltLength: 10.655602
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -2000
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -1492,85 +1492,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &291005035996457286
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3587880173967936732}
-  - component: {fileID: 583711507632090074}
-  m_Layer: 0
-  m_Name: Belt (3)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3587880173967936732
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 291005035996457286}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.09716963, y: 0.09720635, z: 0.70039856, w: 0.70039344}
-  m_LocalPosition: {x: -0.197397, y: -0.2666747, z: 0.047}
-  m_LocalScale: {x: 1, y: 1, z: 0.9999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2737747731324258258}
-  m_LocalEulerAnglesHint: {x: -0.003, y: 15.8, z: 90}
---- !u!114 &583711507632090074
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 291005035996457286}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  radius: 0.5
-  length: 3
-  useBeltMode: 1
-  beltLength: 4
-  maxSquish: 0.5
-  coreFriction: 1
-  coreBounce: 0
-  rpm: -4000
-  compressionStiffness: 600
-  compressionDamping: 20
-  scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
-  oppositeReaction: 1
-  ignoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  motor: 0
-  ignoreDefaultMaxRpm: 0
-  models: []
-  rollerSound: {fileID: 0}
-  playbackSpeed: 1
-  pitchMultiplier: 0.0005
-  movementAudioPitchRange: {x: 0.95, y: 1.1}
-  volumeMultiplier: 0.0005
-  movementAudioVolumeRange: {x: 0.1, y: 0.25}
-  audioPitchSmoothSpeed: 8
-  audioVolumeSmoothSpeed: 8
-  audioResponseExponent: 0.75
-  negativeRangeAudio: 0
-  atRangeTollerance: 0.02
-  trajectoryTracer: 0
-  realRpm: 0
-  TargetRpm: 0
 --- !u!1 &298674949538687053
 GameObject:
   m_ObjectHideFlags: 0
@@ -1797,11 +1718,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -4604,6 +4525,7 @@ Transform:
   m_Children:
   - {fileID: 3036300717184958023}
   - {fileID: 9039763578660372477}
+  - {fileID: 4282696064122726743}
   m_Father: {fileID: 5803838996590799883}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1143489373092969029
@@ -5166,11 +5088,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -5498,19 +5420,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -6206,20 +6128,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
-  length: 2.657493
+  radius: 1.5
+  length: 3
   useBeltMode: 1
   beltLength: 10.655602
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -2000
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -6600,11 +6522,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -7613,59 +7535,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &2062949676250292556
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8721425720342660262}
-  - component: {fileID: 2252252143851496513}
-  m_Layer: 0
-  m_Name: Box (4)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8721425720342660262
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2062949676250292556}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.70712435, y: -0, z: -0, w: 0.7070892}
-  m_LocalPosition: {x: -0.04296696, y: 0.20321144, z: -0.22425058}
-  m_LocalScale: {x: 1, y: 1.0000001, z: 1.0000001}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7588639884155712582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &2252252143851496513
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2062949676250292556}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.025400031, y: 0.3302, z: 0.025400003}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2066739138075971143
 GameObject:
   m_ObjectHideFlags: 0
@@ -7944,59 +7813,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &2199876182243203037
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4243002194547356511}
-  - component: {fileID: 6461057829884698890}
-  m_Layer: 0
-  m_Name: Box (3)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4243002194547356511
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2199876182243203037}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.000000053383765, y: -0.7070893, z: 0.70712423, w: 0.000000053386422}
-  m_LocalPosition: {x: -0.04296702, y: 0.114311635, z: -0.22424617}
-  m_LocalScale: {x: 1.0000002, y: 1.0000004, z: 1.0000001}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7588639884155712582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &6461057829884698890
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2199876182243203037}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.025400031, y: 0.33019993, z: 0.025400003}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2221398833183099820
 GameObject:
   m_ObjectHideFlags: 0
@@ -8673,6 +8489,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.00007941181, y: 0.0011575113, z: 0.000034250443}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &2393313974207131255
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4282696064122726743}
+  m_Layer: 0
+  m_Name: AimDriection
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4282696064122726743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2393313974207131255}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6420997154029177869}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!1 &2422287445701606074
 GameObject:
   m_ObjectHideFlags: 0
@@ -9154,19 +9001,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -10171,59 +10018,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5080002, y: 0.05080001, z: 0.025400039}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &2961232757601472368
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1474187249312773773}
-  - component: {fileID: 8434266365810406604}
-  m_Layer: 0
-  m_Name: Box (8)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1474187249312773773
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2961232757601472368}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.70712435, y: -0, z: -0, w: 0.7070892}
-  m_LocalPosition: {x: -0.04296696, y: 0.00001168251, z: -0.22424069}
-  m_LocalScale: {x: 1, y: 1.0000001, z: 1.0000001}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7588639884155712582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &8434266365810406604
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2961232757601472368}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.025400031, y: 0.33019996, z: 0.025399998}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2964071124777790282
 GameObject:
   m_ObjectHideFlags: 0
@@ -10618,19 +10412,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -12883,18 +12677,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
-  length: 2.657493
+  radius: 1.5
+  length: 3
   useBeltMode: 1
   beltLength: 10.655602
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -2000
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -12973,6 +12767,89 @@ CapsuleCollider:
   m_Height: 0.007937499
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &3810288898813156927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 477402480156732805}
+  - component: {fileID: 1017721002821067398}
+  m_Layer: 0
+  m_Name: Roller (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &477402480156732805
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810288898813156927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.18299577, y: 0.1830297, z: 0.6830082, w: 0.68301725}
+  m_LocalPosition: {x: -0.21, y: 0.000027537346, z: 0.02}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2737747731324258258}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1017721002821067398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810288898813156927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  radius: 0.5
+  length: 25.000002
+  useBeltMode: 0
+  beltLength: 10
+  maxSquish: 0.5
+  coreFriction: 1
+  coreBounce: 0
+  rpm: -2500
+  compressionStiffness: 100
+  compressionDamping: 100
+  scrubForces: 0
+  motorSlipResponse: 1
+  frictionCoupledToNormal: 0
+  frictionCoefficient: 3
+  oppositeReaction: 1
+  ignoreLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  motor: 0
+  ignoreDefaultMaxRpm: 0
+  models:
+  - model: {fileID: 2062263813099582039}
+    jointAxis: 2
+    reversed: 0
+    multiplier: 1
+  rollerSound: {fileID: 0}
+  playbackSpeed: 1
+  pitchMultiplier: 0.0005
+  movementAudioPitchRange: {x: 0.95, y: 1.1}
+  volumeMultiplier: 0.0005
+  movementAudioVolumeRange: {x: 0.1, y: 0.25}
+  audioPitchSmoothSpeed: 8
+  audioVolumeSmoothSpeed: 8
+  audioResponseExponent: 0.75
+  negativeRangeAudio: 0
+  atRangeTollerance: 0.02
+  trajectoryTracer: 0
+  realRpm: 0
+  TargetRpm: 0
 --- !u!1 &3823780096960879154
 GameObject:
   m_ObjectHideFlags: 0
@@ -13710,85 +13587,6 @@ MonoBehaviour:
   showGizmos: 1
   gizmoColor: {r: 0, g: 1, b: 0.4, a: 0.5}
   generatedCollidersRoot: {fileID: 7982153425185594759}
---- !u!1 &3988442353971331678
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6393428494162372894}
-  - component: {fileID: 725620537665591398}
-  m_Layer: 0
-  m_Name: Belt
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6393428494162372894
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3988442353971331678}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.09716963, y: 0.09720635, z: 0.70039856, w: 0.70039344}
-  m_LocalPosition: {x: -0.19800955, y: 0.18210003, z: 0.047}
-  m_LocalScale: {x: 1, y: 1, z: 0.9999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2737747731324258258}
-  m_LocalEulerAnglesHint: {x: -0.003, y: 15.8, z: 90}
---- !u!114 &725620537665591398
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3988442353971331678}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  radius: 0.5
-  length: 3
-  useBeltMode: 1
-  beltLength: 4
-  maxSquish: 0.5
-  coreFriction: 1
-  coreBounce: 0
-  rpm: -4000
-  compressionStiffness: 600
-  compressionDamping: 20
-  scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
-  oppositeReaction: 1
-  ignoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  motor: 0
-  ignoreDefaultMaxRpm: 0
-  models: []
-  rollerSound: {fileID: 0}
-  playbackSpeed: 1
-  pitchMultiplier: 0.0005
-  movementAudioPitchRange: {x: 0.95, y: 1.1}
-  volumeMultiplier: 0.0005
-  movementAudioVolumeRange: {x: 0.1, y: 0.25}
-  audioPitchSmoothSpeed: 8
-  audioVolumeSmoothSpeed: 8
-  audioResponseExponent: 0.75
-  negativeRangeAudio: 0
-  atRangeTollerance: 0.02
-  trajectoryTracer: 0
-  realRpm: 0
-  TargetRpm: 0
 --- !u!1 &4018071666301866858
 GameObject:
   m_ObjectHideFlags: 0
@@ -14238,61 +14036,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &4120594888377720971
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4258236852391248077}
-  - component: {fileID: 8032162196643037867}
-  m_Layer: 0
-  m_Name: Capsule (6)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4258236852391248077
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4120594888377720971}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.26881614, y: 0.65403026, z: 0.6539977, w: 0.26882964}
-  m_LocalPosition: {x: -0.1887418, y: 0.32489014, z: 0.0870232}
-  m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7588639884155712582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &8032162196643037867
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4120594888377720971}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.010048412
-  m_Height: 0.035726175
-  m_Direction: 0
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4146713466413961190
 GameObject:
   m_ObjectHideFlags: 0
@@ -15102,14 +14845,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6393428494162372894}
-  - {fileID: 7976874415262806684}
-  - {fileID: 3587880173967936732}
-  - {fileID: 6013654115478209025}
-  - {fileID: 950484318781583513}
-  - {fileID: 6467265606168830633}
-  - {fileID: 5104981568606567473}
-  - {fileID: 5344346433084018684}
+  - {fileID: 1187223386125541979}
+  - {fileID: 477402480156732805}
+  - {fileID: 3426007525760881672}
   m_Father: {fileID: 2460148119551599892}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8280780468250041856
@@ -15125,53 +14863,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rollers:
-  - IntRoller: {fileID: 725620537665591398}
+  - IntRoller: {fileID: 5116867467559494047}
     GenRoller: {fileID: 0}
     PvffController: {fileID: 0}
     Flywheel: {fileID: 0}
-    Multiplier: 1
+    Multiplier: 0
     flipped: 0
-  - IntRoller: {fileID: 2835037727871775732}
+  - IntRoller: {fileID: 1017721002821067398}
     GenRoller: {fileID: 0}
     PvffController: {fileID: 0}
     Flywheel: {fileID: 0}
-    Multiplier: 1
+    Multiplier: 0
     flipped: 0
-  - IntRoller: {fileID: 583711507632090074}
+  - IntRoller: {fileID: 4179930198165071481}
     GenRoller: {fileID: 0}
     PvffController: {fileID: 0}
     Flywheel: {fileID: 0}
-    Multiplier: 1
-    flipped: 0
-  - IntRoller: {fileID: 4691323210450550571}
-    GenRoller: {fileID: 0}
-    PvffController: {fileID: 0}
-    Flywheel: {fileID: 0}
-    Multiplier: 1
-    flipped: 0
-  - IntRoller: {fileID: 6107087945895389027}
-    GenRoller: {fileID: 0}
-    PvffController: {fileID: 0}
-    Flywheel: {fileID: 0}
-    Multiplier: 1
-    flipped: 0
-  - IntRoller: {fileID: 1306431813853768569}
-    GenRoller: {fileID: 0}
-    PvffController: {fileID: 0}
-    Flywheel: {fileID: 0}
-    Multiplier: 1
-    flipped: 0
-  - IntRoller: {fileID: 4008181119148070231}
-    GenRoller: {fileID: 0}
-    PvffController: {fileID: 0}
-    Flywheel: {fileID: 0}
-    Multiplier: 1
-    flipped: 0
-  - IntRoller: {fileID: 8375769089828107139}
-    GenRoller: {fileID: 0}
-    PvffController: {fileID: 0}
-    Flywheel: {fileID: 0}
-    Multiplier: 1
+    Multiplier: 0
     flipped: 0
 --- !u!1 &4294733367968644424
 GameObject:
@@ -15447,11 +15155,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -15619,59 +15327,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &4446272384842468717
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6993118468634717662}
-  - component: {fileID: 3220086553067403830}
-  m_Layer: 0
-  m_Name: Box (6)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6993118468634717662
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4446272384842468717}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.000000053383765, y: -0.7070893, z: 0.70712423, w: 0.00000005338641}
-  m_LocalPosition: {x: -0.04296702, y: -0.11428817, z: -0.22423497}
-  m_LocalScale: {x: 1.0000002, y: 1.0000004, z: 1.0000001}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7588639884155712582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &3220086553067403830
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4446272384842468717}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.025400031, y: 0.33019993, z: 0.025400003}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4450997702138964327
 GameObject:
   m_ObjectHideFlags: 0
@@ -16699,138 +16354,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &4643303213524507302
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5642834500523309665}
-  - component: {fileID: 589203549240620488}
-  m_Layer: 0
-  m_Name: Box (7)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5642834500523309665
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4643303213524507302}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.70712435, y: -0, z: -0, w: 0.7070892}
-  m_LocalPosition: {x: -0.04296696, y: -0.20318829, z: -0.22423056}
-  m_LocalScale: {x: 1, y: 1.0000001, z: 1.0000001}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7588639884155712582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &589203549240620488
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4643303213524507302}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.025400031, y: 0.3302, z: 0.025400003}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &4643819389776352078
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6467265606168830633}
-  - component: {fileID: 1306431813853768569}
-  m_Layer: 0
-  m_Name: Belt (6)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6467265606168830633
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4643819389776352078}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.09716963, y: 0.09720635, z: 0.70039856, w: 0.70039344}
-  m_LocalPosition: {x: -0.19800955, y: -0.04649981, z: 0.047}
-  m_LocalScale: {x: 1, y: 1, z: 0.9999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2737747731324258258}
-  m_LocalEulerAnglesHint: {x: -0.003, y: 15.8, z: 90}
---- !u!114 &1306431813853768569
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4643819389776352078}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  radius: 0.5
-  length: 3
-  useBeltMode: 1
-  beltLength: 4
-  maxSquish: 0.5
-  coreFriction: 1
-  coreBounce: 0
-  rpm: -4000
-  compressionStiffness: 600
-  compressionDamping: 20
-  scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
-  oppositeReaction: 1
-  ignoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  motor: 0
-  ignoreDefaultMaxRpm: 0
-  models: []
-  rollerSound: {fileID: 0}
-  playbackSpeed: 1
-  pitchMultiplier: 0.0005
-  movementAudioPitchRange: {x: 0.95, y: 1.1}
-  volumeMultiplier: 0.0005
-  movementAudioVolumeRange: {x: 0.1, y: 0.25}
-  audioPitchSmoothSpeed: 8
-  audioVolumeSmoothSpeed: 8
-  audioResponseExponent: 0.75
-  negativeRangeAudio: 0
-  atRangeTollerance: 0.02
-  trajectoryTracer: 0
-  realRpm: 0
-  TargetRpm: 0
 --- !u!1 &4673275714171410725
 GameObject:
   m_ObjectHideFlags: 0
@@ -17456,11 +16979,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -18003,20 +17526,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
-  length: 2.657493
+  radius: 1.5
+  length: 3
   useBeltMode: 1
   beltLength: 10.6556015
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -2000
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -18769,85 +18292,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &5161311039285249404
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5104981568606567473}
-  - component: {fileID: 4008181119148070231}
-  m_Layer: 0
-  m_Name: Belt (7)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5104981568606567473
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5161311039285249404}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.09716963, y: 0.09720635, z: 0.70039856, w: 0.70039344}
-  m_LocalPosition: {x: -0.19800955, y: 0.10590012, z: 0.047}
-  m_LocalScale: {x: 1, y: 1, z: 0.9999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2737747731324258258}
-  m_LocalEulerAnglesHint: {x: -0.003, y: 15.8, z: 90}
---- !u!114 &4008181119148070231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5161311039285249404}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  radius: 0.5
-  length: 3
-  useBeltMode: 1
-  beltLength: 4
-  maxSquish: 0.5
-  coreFriction: 1
-  coreBounce: 0
-  rpm: -4000
-  compressionStiffness: 600
-  compressionDamping: 20
-  scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
-  oppositeReaction: 1
-  ignoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  motor: 0
-  ignoreDefaultMaxRpm: 0
-  models: []
-  rollerSound: {fileID: 0}
-  playbackSpeed: 1
-  pitchMultiplier: 0.0005
-  movementAudioPitchRange: {x: 0.95, y: 1.1}
-  volumeMultiplier: 0.0005
-  movementAudioVolumeRange: {x: 0.1, y: 0.25}
-  audioPitchSmoothSpeed: 8
-  audioVolumeSmoothSpeed: 8
-  audioResponseExponent: 0.75
-  negativeRangeAudio: 0
-  atRangeTollerance: 0.02
-  trajectoryTracer: 0
-  realRpm: 0
-  TargetRpm: 0
 --- !u!1 &5199705846057775562
 GameObject:
   m_ObjectHideFlags: 0
@@ -19385,6 +18829,89 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &5347263046371627933
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1187223386125541979}
+  - component: {fileID: 5116867467559494047}
+  m_Layer: 0
+  m_Name: Roller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1187223386125541979
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5347263046371627933}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.18299577, y: 0.1830297, z: 0.6830082, w: 0.68301725}
+  m_LocalPosition: {x: -0.18332882, y: 0.000027537346, z: 0.08704128}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2737747731324258258}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5116867467559494047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5347263046371627933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  radius: 0.5
+  length: 25.000002
+  useBeltMode: 0
+  beltLength: 10
+  maxSquish: 0.5
+  coreFriction: 1
+  coreBounce: 0
+  rpm: -2500
+  compressionStiffness: 100
+  compressionDamping: 100
+  scrubForces: 0
+  motorSlipResponse: 1
+  frictionCoupledToNormal: 0
+  frictionCoefficient: 3
+  oppositeReaction: 1
+  ignoreLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  motor: 0
+  ignoreDefaultMaxRpm: 0
+  models:
+  - model: {fileID: 2062263813099582039}
+    jointAxis: 2
+    reversed: 0
+    multiplier: 1
+  rollerSound: {fileID: 0}
+  playbackSpeed: 1
+  pitchMultiplier: 0.0005
+  movementAudioPitchRange: {x: 0.95, y: 1.1}
+  volumeMultiplier: 0.0005
+  movementAudioVolumeRange: {x: 0.1, y: 0.25}
+  audioPitchSmoothSpeed: 8
+  audioVolumeSmoothSpeed: 8
+  audioResponseExponent: 0.75
+  negativeRangeAudio: 0
+  atRangeTollerance: 0.02
+  trajectoryTracer: 0
+  realRpm: 0
+  TargetRpm: 0
 --- !u!1 &5368494773016408601
 GameObject:
   m_ObjectHideFlags: 0
@@ -19646,6 +19173,89 @@ MonoBehaviour:
   ignoreDefaultMaxRpm: 0
   models:
   - model: {fileID: 7977640218520990600}
+    jointAxis: 2
+    reversed: 0
+    multiplier: 1
+  rollerSound: {fileID: 0}
+  playbackSpeed: 1
+  pitchMultiplier: 0.0005
+  movementAudioPitchRange: {x: 0.95, y: 1.1}
+  volumeMultiplier: 0.0005
+  movementAudioVolumeRange: {x: 0.1, y: 0.25}
+  audioPitchSmoothSpeed: 8
+  audioVolumeSmoothSpeed: 8
+  audioResponseExponent: 0.75
+  negativeRangeAudio: 0
+  atRangeTollerance: 0.02
+  trajectoryTracer: 0
+  realRpm: 0
+  TargetRpm: 0
+--- !u!1 &5607729613108248607
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3426007525760881672}
+  - component: {fileID: 4179930198165071481}
+  m_Layer: 0
+  m_Name: Roller (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3426007525760881672
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5607729613108248607}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.18299577, y: 0.1830297, z: 0.6830082, w: 0.68301725}
+  m_LocalPosition: {x: -0.2, y: 0.000027537346, z: 0.06}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2737747731324258258}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4179930198165071481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5607729613108248607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  radius: 0.5
+  length: 25.000002
+  useBeltMode: 0
+  beltLength: 10
+  maxSquish: 0.5
+  coreFriction: 1
+  coreBounce: 0
+  rpm: -2500
+  compressionStiffness: 100
+  compressionDamping: 100
+  scrubForces: 0
+  motorSlipResponse: 1
+  frictionCoupledToNormal: 0
+  frictionCoefficient: 3
+  oppositeReaction: 1
+  ignoreLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  motor: 0
+  ignoreDefaultMaxRpm: 0
+  models:
+  - model: {fileID: 2062263813099582039}
     jointAxis: 2
     reversed: 0
     multiplier: 1
@@ -20517,11 +20127,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -20771,11 +20381,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -20902,20 +20512,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
-  length: 2.657493
+  radius: 1.5
+  length: 3
   useBeltMode: 1
   beltLength: 10.6556015
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -2000
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -22353,7 +21963,6 @@ Transform:
   - {fileID: 6642366763473208989}
   - {fileID: 976850771465120275}
   - {fileID: 2996684410750884030}
-  - {fileID: 4258236852391248077}
   - {fileID: 4079629939841266674}
   - {fileID: 5592970784125126695}
   - {fileID: 7727612373701298051}
@@ -22367,19 +21976,13 @@ Transform:
   - {fileID: 6450806177547490735}
   - {fileID: 6562845729568160813}
   - {fileID: 7570269541130858614}
-  - {fileID: 4243002194547356511}
-  - {fileID: 8721425720342660262}
   - {fileID: 2309781556393628986}
-  - {fileID: 1273334766592871224}
   - {fileID: 3060251747255533858}
   - {fileID: 2062886577962838230}
   - {fileID: 5760476013471124963}
   - {fileID: 7242358062574557060}
   - {fileID: 7610602469357729066}
   - {fileID: 4285782652829785395}
-  - {fileID: 6993118468634717662}
-  - {fileID: 5642834500523309665}
-  - {fileID: 1474187249312773773}
   - {fileID: 1644597760463949809}
   - {fileID: 1837693647504382285}
   - {fileID: 2761941027419073856}
@@ -23057,11 +22660,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -23193,11 +22796,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -23365,164 +22968,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &6351958601314112702
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 950484318781583513}
-  - component: {fileID: 6107087945895389027}
-  m_Layer: 0
-  m_Name: Belt (5)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &950484318781583513
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6351958601314112702}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.09716963, y: 0.09720635, z: 0.70039856, w: 0.70039344}
-  m_LocalPosition: {x: -0.19800955, y: 0.029700158, z: 0.047}
-  m_LocalScale: {x: 1, y: 1, z: 0.9999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2737747731324258258}
-  m_LocalEulerAnglesHint: {x: -0.003, y: 15.8, z: 90}
---- !u!114 &6107087945895389027
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6351958601314112702}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  radius: 0.5
-  length: 3
-  useBeltMode: 1
-  beltLength: 4
-  maxSquish: 0.5
-  coreFriction: 1
-  coreBounce: 0
-  rpm: -4000
-  compressionStiffness: 600
-  compressionDamping: 20
-  scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
-  oppositeReaction: 1
-  ignoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  motor: 0
-  ignoreDefaultMaxRpm: 0
-  models: []
-  rollerSound: {fileID: 0}
-  playbackSpeed: 1
-  pitchMultiplier: 0.0005
-  movementAudioPitchRange: {x: 0.95, y: 1.1}
-  volumeMultiplier: 0.0005
-  movementAudioVolumeRange: {x: 0.1, y: 0.25}
-  audioPitchSmoothSpeed: 8
-  audioVolumeSmoothSpeed: 8
-  audioResponseExponent: 0.75
-  negativeRangeAudio: 0
-  atRangeTollerance: 0.02
-  trajectoryTracer: 0
-  realRpm: 0
-  TargetRpm: 0
---- !u!1 &6352347793656789481
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5344346433084018684}
-  - component: {fileID: 8375769089828107139}
-  m_Layer: 0
-  m_Name: Belt (8)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5344346433084018684
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6352347793656789481}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.09716963, y: 0.09720635, z: 0.70039856, w: 0.70039344}
-  m_LocalPosition: {x: -0.19800955, y: -0.12269969, z: 0.047}
-  m_LocalScale: {x: 1, y: 1, z: 0.9999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2737747731324258258}
-  m_LocalEulerAnglesHint: {x: -0.003, y: 15.8, z: 90}
---- !u!114 &8375769089828107139
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6352347793656789481}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  radius: 0.5
-  length: 3
-  useBeltMode: 1
-  beltLength: 4
-  maxSquish: 0.5
-  coreFriction: 1
-  coreBounce: 0
-  rpm: -4000
-  compressionStiffness: 600
-  compressionDamping: 20
-  scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
-  oppositeReaction: 1
-  ignoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  motor: 0
-  ignoreDefaultMaxRpm: 0
-  models: []
-  rollerSound: {fileID: 0}
-  playbackSpeed: 1
-  pitchMultiplier: 0.0005
-  movementAudioPitchRange: {x: 0.95, y: 1.1}
-  volumeMultiplier: 0.0005
-  movementAudioVolumeRange: {x: 0.1, y: 0.25}
-  audioPitchSmoothSpeed: 8
-  audioVolumeSmoothSpeed: 8
-  audioResponseExponent: 0.75
-  negativeRangeAudio: 0
-  atRangeTollerance: 0.02
-  trajectoryTracer: 0
-  realRpm: 0
-  TargetRpm: 0
 --- !u!1 &6420907928062964077
 GameObject:
   m_ObjectHideFlags: 0
@@ -23770,19 +23215,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -23853,19 +23298,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -24796,11 +24241,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -24969,85 +24414,6 @@ CapsuleCollider:
   m_Height: 0.09325015
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &6724207556400995784
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7976874415262806684}
-  - component: {fileID: 2835037727871775732}
-  m_Layer: 0
-  m_Name: Belt (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7976874415262806684
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6724207556400995784}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.09716963, y: 0.09720635, z: 0.70039856, w: 0.70039344}
-  m_LocalPosition: {x: -0.19800955, y: 0.25829995, z: 0.047}
-  m_LocalScale: {x: 1, y: 1, z: 0.9999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2737747731324258258}
-  m_LocalEulerAnglesHint: {x: -0.003, y: 15.8, z: 90}
---- !u!114 &2835037727871775732
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6724207556400995784}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  radius: 0.5
-  length: 3
-  useBeltMode: 1
-  beltLength: 4
-  maxSquish: 0.5
-  coreFriction: 1
-  coreBounce: 0
-  rpm: -4000
-  compressionStiffness: 600
-  compressionDamping: 20
-  scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
-  oppositeReaction: 1
-  ignoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  motor: 0
-  ignoreDefaultMaxRpm: 0
-  models: []
-  rollerSound: {fileID: 0}
-  playbackSpeed: 1
-  pitchMultiplier: 0.0005
-  movementAudioPitchRange: {x: 0.95, y: 1.1}
-  volumeMultiplier: 0.0005
-  movementAudioVolumeRange: {x: 0.1, y: 0.25}
-  audioPitchSmoothSpeed: 8
-  audioVolumeSmoothSpeed: 8
-  audioResponseExponent: 0.75
-  negativeRangeAudio: 0
-  atRangeTollerance: 0.02
-  trajectoryTracer: 0
-  realRpm: 0
-  TargetRpm: 0
 --- !u!1 &6728384711761515585
 GameObject:
   m_ObjectHideFlags: 0
@@ -26481,85 +25847,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.006126659, y: 0.0010548763, z: 0.00009013988}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &7145303343559026525
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6013654115478209025}
-  - component: {fileID: 4691323210450550571}
-  m_Layer: 0
-  m_Name: Belt (4)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6013654115478209025
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7145303343559026525}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.09716963, y: 0.09720635, z: 0.70039856, w: 0.70039344}
-  m_LocalPosition: {x: -0.19800955, y: -0.19889969, z: 0.047}
-  m_LocalScale: {x: 1, y: 1, z: 0.9999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2737747731324258258}
-  m_LocalEulerAnglesHint: {x: -0.003, y: 15.8, z: 90}
---- !u!114 &4691323210450550571
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7145303343559026525}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  radius: 0.5
-  length: 3
-  useBeltMode: 1
-  beltLength: 4
-  maxSquish: 0.5
-  coreFriction: 1
-  coreBounce: 0
-  rpm: -4000
-  compressionStiffness: 600
-  compressionDamping: 20
-  scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
-  oppositeReaction: 1
-  ignoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  motor: 0
-  ignoreDefaultMaxRpm: 0
-  models: []
-  rollerSound: {fileID: 0}
-  playbackSpeed: 1
-  pitchMultiplier: 0.0005
-  movementAudioPitchRange: {x: 0.95, y: 1.1}
-  volumeMultiplier: 0.0005
-  movementAudioVolumeRange: {x: 0.1, y: 0.25}
-  audioPitchSmoothSpeed: 8
-  audioVolumeSmoothSpeed: 8
-  audioResponseExponent: 0.75
-  negativeRangeAudio: 0
-  atRangeTollerance: 0.02
-  trajectoryTracer: 0
-  realRpm: 0
-  TargetRpm: 0
 --- !u!1 &7155936786972949207
 GameObject:
   m_ObjectHideFlags: 0
@@ -28666,19 +27953,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -28883,19 +28170,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -29587,11 +28874,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -30575,11 +29862,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -30658,11 +29945,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -31054,11 +30341,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -31811,11 +31098,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -33662,61 +32949,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.022638857
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &8853931522380717867
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1273334766592871224}
-  - component: {fileID: 5470818743621260664}
-  m_Layer: 0
-  m_Name: Capsule (18)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1273334766592871224
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8853931522380717867}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.000024050476, y: 0.25881907, z: -0.000006422401, w: 0.9659259}
-  m_LocalPosition: {x: -0.18332882, y: 0.000027537346, z: 0.08704128}
-  m_LocalScale: {x: 1, y: 1, z: 0.9999999}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7588639884155712582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &5470818743621260664
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8853931522380717867}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.0065946
-  m_Height: 0.63500005
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8914998201708766723
 GameObject:
   m_ObjectHideFlags: 0
@@ -33768,11 +33000,11 @@ MonoBehaviour:
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -1500
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
+  motorSlipResponse: 0.01
   frictionCoupledToNormal: 0
   frictionCoefficient: 3
   oppositeReaction: 1
@@ -34015,19 +33247,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -34205,20 +33437,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1
-  length: 2.657493
+  radius: 1.5
+  length: 3
   useBeltMode: 1
   beltLength: 10.6556015
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: -2000
+  rpm: -3000
   compressionStiffness: 600
   compressionDamping: 20
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -34423,19 +33655,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -34784,19 +34016,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 2.5
-  length: 2
+  length: 2.5
   useBeltMode: 0
   beltLength: 10
   maxSquish: 2
   coreFriction: 1
   coreBounce: 0
-  rpm: 4000
-  compressionStiffness: 600
-  compressionDamping: 20
+  rpm: 2500
+  compressionStiffness: 100
+  compressionDamping: 100
   scrubForces: 0
-  motorSlipResponse: 1
-  frictionCoupledToNormal: 0
-  frictionCoefficient: 3
+  motorSlipResponse: 0.01
+  frictionCoupledToNormal: 1
+  frictionCoefficient: 20
   oppositeReaction: 1
   ignoreLayers:
     serializedVersion: 2
@@ -35045,6 +34277,36 @@ PrefabInstance:
       propertyPath: m_Name
       value: MustangRobotics
       objectReference: {fileID: 0}
+    - target: {fileID: 5734830547325406276, guid: fac5411432a8c96498487f1fffc06c74,
+        type: 3}
+      propertyPath: maxAlpha
+      value: 720
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734830547325406276, guid: fac5411432a8c96498487f1fffc06c74,
+        type: 3}
+      propertyPath: maxOmega
+      value: 540
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734830547325406276, guid: fac5411432a8c96498487f1fffc06c74,
+        type: 3}
+      propertyPath: aimControl
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734830547325406276, guid: fac5411432a8c96498487f1fffc06c74,
+        type: 3}
+      propertyPath: rotationReference
+      value: 
+      objectReference: {fileID: 4282696064122726743}
+    - target: {fileID: 5734830547325406276, guid: fac5411432a8c96498487f1fffc06c74,
+        type: 3}
+      propertyPath: rotationApproachTime
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734830547325406276, guid: fac5411432a8c96498487f1fffc06c74,
+        type: 3}
+      propertyPath: rotationPredictionTime
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 7705159093392549457, guid: fac5411432a8c96498487f1fffc06c74,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -35229,7 +34491,8 @@ MonoBehaviour:
     position: {x: 0, y: 0}
     rotation: 0
   bumpers:
-    bumperMeshes: []
+    bumperMeshes:
+    - {fileID: 8985421373780176838}
     materialIndex: 0
     blueBumperMaterial: {fileID: 0}
     redBumperMaterial: {fileID: 0}
@@ -35258,6 +34521,12 @@ MonoBehaviour:
   indexerRollers: {fileID: 5153138021465477839}
   launcherRollers: {fileID: 3087890769015198657}
   launcherReverseRollers: {fileID: 8280780468250041856}
+  flywheelInterpolation:
+    interpolationMap: []
+    Distance: 0
+    Output: 0
+    transformOverride: {fileID: 0}
+  aimTolerance: 4
 --- !u!4 &5803838996590799883 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7705159093392549457, guid: fac5411432a8c96498487f1fffc06c74,
