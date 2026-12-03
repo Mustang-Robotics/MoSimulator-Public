@@ -51,6 +51,7 @@ public class MustangRobotics : RebuiltRobotBase
     private bool _isFeeding;
     private float _targetIntakeAngle;
     private bool _intakeDeployed;
+    private bool _intakeStowed;
 
     private Rigidbody _rb;
     private RebuiltAutoAimController _aim;
@@ -96,6 +97,8 @@ public class MustangRobotics : RebuiltRobotBase
         intakeJoint.SetPid(intakePidConstants);
         _targetIntakeAngle = intakeStowedAngle;
         _intakeDeployed = false;
+        _intakeDeployed = false;
+        _intakeStowed = false;
     }
 
     private void UpdatePids()
@@ -115,15 +118,24 @@ public class MustangRobotics : RebuiltRobotBase
             _targetIntakeAngle = intakeDeployedAngle;
         }
 
-        if (StowAction)
+        if (RobotSpecial) // or RobotSpecial (V / Gamepad North)
         {
-            _targetIntakeAngle = intakeStowedAngle;
+            _intakeStowed = true;
+        }
+        else if (IntakeAction)
+        {
+            _intakeStowed = false;
+        }
+
+        if (_intakeStowed)
+        {
+            _targetIntakeAngle = intakeStowedAngle; // -120
             intakeRollers.Stop();
             intakeReverseRollers.Stop();
         }
         else if (IntakeAction)
         {
-            _targetIntakeAngle = intakeDeployedAngle;
+            _targetIntakeAngle = intakeDeployedAngle; // 0
             intakeRollers.SetRpm(intakeRpm);
             intakeReverseRollers.SetRpm(-intakeRpm);
         }
