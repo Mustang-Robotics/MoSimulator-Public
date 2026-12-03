@@ -7,6 +7,7 @@ using RobotFramework.Components;
 using RobotFramework.Controllers.PidSystems;
 using RobotFramework.Enums;
 using UnityEngine;
+using Games.Rebuilt.LEDs;
 
 public class MustangRobotics : RebuiltRobotBase
 {
@@ -47,6 +48,10 @@ public class MustangRobotics : RebuiltRobotBase
     [Header("Shot Readiness")]
     [SerializeField] private float aimTolerance = 4f;
     [SerializeField] private float aimHoldTolerance = 8f;
+    
+    [Header("Lights")]
+    [SerializeField] private LEDStripController ledController;
+    [SerializeField] private Light statusLight; // Optional Point Light for floor/chassis glow
 
     private bool _isFeeding;
     private float _targetIntakeAngle;
@@ -91,7 +96,7 @@ public class MustangRobotics : RebuiltRobotBase
         }
 
         Scheduler.AddSubsystems(Intake, HandleAutoAim, Shooter, Hopper, Climber);
-        Scheduler.AddProtectedSystem(UpdateJoints, UpdateDriveSpeed);
+        Scheduler.AddProtectedSystem(UpdateJoints, UpdateDriveSpeed, UpdateLights);
         Scheduler.AddLateRecursive(UpdatePids);
 
         intakeJoint.SetPid(intakePidConstants);
@@ -99,6 +104,11 @@ public class MustangRobotics : RebuiltRobotBase
         _intakeDeployed = false;
         _intakeDeployed = false;
         _intakeStowed = false;
+        
+        if (ledController == null)
+        {
+            ledController = GetComponent<LEDStripController>();
+        }
     }
 
     private void UpdatePids()
@@ -315,4 +325,51 @@ public class MustangRobotics : RebuiltRobotBase
 
         return virtualTarget;
     }
+    
+    private void UpdateLights()
+    {
+        if (BaseGameManager.Instance == null || BaseGameManager.Instance.IsResetting)
+            return;
+
+        Color targetColor;
+        if (InNeutralZone())
+        {
+            targetColor = Color.blue;
+        }
+        else if (GetHubDistance() > minHubShotDistance)
+        {
+            targetColor = Color.green;
+        }
+        else
+        {
+            targetColor = Color.red;
+        }
+
+        if (ledController != null)
+        {
+            ledController.SetAllStrips(targetColor);
+        }
+
+        if (statusLight != null)
+        {
+            statusLight.color = targetColor;
+        }
+    }
+
+    private float GetHubDistance()
+    {
+        if (flywheelInterpolation == null) return float.MaxValue;
+
+        Vector3 prevTarget = flywheelInterpolation.GetCurrentTarget();
+        flywheelInterpolation.SetDefaultMap(DefaultMap.Hub);
+        Vector3 hubPos = flywheelInterpolation.GetCurrentTarget();
+        flywheelInterpolation.SetCustomTarget(prevTarget);
+
+        Vector3 origin = flywheelInterpolation.transformOverride == null
+            ? transform.position
+            : flywheelInterpolation.transformOverride.position;
+
+        return Vector3.Distance(origin, hubPos);
+    }
+    
 }
