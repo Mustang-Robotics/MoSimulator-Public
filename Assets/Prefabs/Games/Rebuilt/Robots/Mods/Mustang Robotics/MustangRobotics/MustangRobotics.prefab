@@ -28291,7 +28291,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: b6f184644a9ab1245a071b0059cddaac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -34437,7 +34437,7 @@ MonoBehaviour:
   intakeDeployedAngle: 0
   intakeLaunchAngle: -90
   intakeLaunchRampSpeed: 32
-  intakeRpm: -3000
+  intakeRpm: -4000
   sotmSettings:
     timeOfFlight: 0.85
     velocityDampeningValue: 0
@@ -34452,6 +34452,7 @@ MonoBehaviour:
   aimHoldTolerance: 8
   ledController: {fileID: 0}
   statusLight: {fileID: 0}
+  driveTurnMultiplier: 0.9
 --- !u!114 &189952166729828221
 MonoBehaviour:
   m_ObjectHideFlags: 0

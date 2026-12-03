@@ -52,6 +52,9 @@ public class MustangRobotics : RebuiltRobotBase
     [Header("Lights")]
     [SerializeField] private LEDStripController ledController;
     [SerializeField] private Light statusLight; // Optional Point Light for floor/chassis glow
+    
+    [Header("Drive")]
+    [SerializeField, Range(0f, 1f)] private float driveTurnMultiplier = 0.6f;
 
     private bool _isFeeding;
     private float _targetIntakeAngle;
@@ -270,6 +273,7 @@ public class MustangRobotics : RebuiltRobotBase
         if (DriveController == null) return;
         bool slowForShot = WantsToShoot() && !ManualShoot;
         DriveController.SetDriveMp(slowForShot ? sotmSettings.shootingDriveMultiplier : 1f);
+        DriveController.SetTurnMp(driveTurnMultiplier);
     }
 
     private bool WantsToShoot() => OuttakeAction || AutoPass || ManualShoot;
