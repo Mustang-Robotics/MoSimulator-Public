@@ -82,12 +82,12 @@ public class MustangRobotics : RebuiltRobotBase
                 new() { distance = 3.306f, value = 3050f },
                 new() { distance = 3.456f, value = 3100f },
                 new() { distance = 3.676f, value = 3150f },
-                new() { distance = 3.930f, value = 3300f },
-                new() { distance = 4.056f, value = 3250f },
-                new() { distance = 4.380f, value = 3600f },
-                new() { distance = 4.710f, value = 3900f },
-                new() { distance = 4.980f, value = 4500f },
-                new() { distance = 5.130f, value = 4700f },
+                new() { distance = 3.930f, value = 3200f },
+                new() { distance = 4.056f, value = 3350f },
+                new() { distance = 4.380f, value = 3500f },
+                new() { distance = 4.710f, value = 3700f },
+                new() { distance = 4.980f, value = 4100f },
+                new() { distance = 5.130f, value = 4300f },
             });
         }
 
@@ -255,6 +255,9 @@ public class MustangRobotics : RebuiltRobotBase
         flywheelInterpolation.SetCustomTarget(virtualTarget);
 
         float shooterSpeed = flywheelInterpolation.Interpolate();
+
+		//Debug.Log($"Distance: {flywheelInterpolation.Distance} | RPM: {shooterSpeed}");
+
         launcherRollers.SetRpm(shooterSpeed / 1.5f);
         launcherReverseRollers.SetRpm(-shooterSpeed / 1.5f);
     }
@@ -268,13 +271,17 @@ public class MustangRobotics : RebuiltRobotBase
         intakeJoint.SetTargetAngle(_targetIntakeAngle).withAxis(JointAxis.Z);
     }
 
-    private void UpdateDriveSpeed()
+
+    
+        private void UpdateDriveSpeed()
     {
         if (DriveController == null) return;
-        bool slowForShot = WantsToShoot() && !ManualShoot;
+        bool isEnabled = BaseGameManager.Instance != null && BaseGameManager.Instance.RobotState == RobotState.Enabled;
+        bool slowForShot = isEnabled && WantsToShoot() && !ManualShoot;
         DriveController.SetDriveMp(slowForShot ? sotmSettings.shootingDriveMultiplier : 1f);
         DriveController.SetTurnMp(driveTurnMultiplier);
     }
+    
 
     private bool WantsToShoot() => OuttakeAction || AutoPass || ManualShoot;
 

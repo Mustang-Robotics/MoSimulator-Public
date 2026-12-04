@@ -24286,6 +24286,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8103570982837816911}
   - component: {fileID: 7014669767418710512}
+  - component: {fileID: 5678369535824404892}
   m_Layer: 0
   m_Name: Roller (9)
   m_TagString: Untagged
@@ -24355,6 +24356,24 @@ MonoBehaviour:
   trajectoryTracer: 0
   realRpm: 0
   TargetRpm: 0
+--- !u!114 &5678369535824404892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6525129715861660763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3044a0680fd8c84cba8d1359fc17e98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gamePieceLayers:
+    serializedVersion: 2
+    m_Bits: 4096
+  debugCounts: 0
+  totalTagged: 0
+  currentlyTagged: 0
 --- !u!1 &6550788550913368056
 GameObject:
   m_ObjectHideFlags: 0
@@ -28399,7 +28418,6 @@ GameObject:
   - component: {fileID: 1668708017059490683}
   - component: {fileID: 5800218513152505354}
   - component: {fileID: 1471964224465809644}
-  - component: {fileID: 8441144602580642242}
   m_Layer: 6
   m_Name: Signal Light
   m_TagString: Untagged
@@ -28474,29 +28492,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &8441144602580642242
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7643338610255284123}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7668293968563689811
 GameObject:
   m_ObjectHideFlags: 0
@@ -34561,6 +34556,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: MustangRobotics
       objectReference: {fileID: 0}
+    - target: {fileID: 4254681986852745088, guid: fac5411432a8c96498487f1fffc06c74,
+        type: 3}
+      propertyPath: m_Drag
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4254681986852745088, guid: fac5411432a8c96498487f1fffc06c74,
+        type: 3}
+      propertyPath: m_AngularDrag
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5734830547325406276, guid: fac5411432a8c96498487f1fffc06c74,
         type: 3}
       propertyPath: maxAlpha
@@ -34941,7 +34946,7 @@ MonoBehaviour:
   aimHoldTolerance: 8
   ledController: {fileID: 0}
   statusLight: {fileID: 0}
-  driveTurnMultiplier: 0.9
+  driveTurnMultiplier: 0.8
 --- !u!114 &189952166729828221
 MonoBehaviour:
   m_ObjectHideFlags: 0
