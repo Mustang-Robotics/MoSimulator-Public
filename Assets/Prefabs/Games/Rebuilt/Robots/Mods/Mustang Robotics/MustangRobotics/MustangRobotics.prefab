@@ -35716,7 +35716,7 @@ MonoBehaviour:
   aimHoldTolerance: 8
   ledController: {fileID: 0}
   statusLight: {fileID: 0}
-  driveTurnMultiplier: 0.8
+  driveTurnMultiplier: 0.9
 --- !u!114 &189952166729828221
 MonoBehaviour:
   m_ObjectHideFlags: 0

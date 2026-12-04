@@ -1,4 +1,5 @@
 using Games.Rebuilt.Components;
+using Games.Rebuilt.LEDs;
 using Games.Rebuilt.Robots;
 using MoSimCore.BaseClasses.GameManagement;
 using MoSimCore.Enums;
@@ -7,7 +8,6 @@ using RobotFramework.Components;
 using RobotFramework.Controllers.PidSystems;
 using RobotFramework.Enums;
 using UnityEngine;
-using Games.Rebuilt.LEDs;
 
 public class MustangRobotics : RebuiltRobotBase
 {
@@ -48,11 +48,11 @@ public class MustangRobotics : RebuiltRobotBase
     [Header("Shot Readiness")]
     [SerializeField] private float aimTolerance = 4f;
     [SerializeField] private float aimHoldTolerance = 8f;
-    
+
     [Header("Lights")]
     [SerializeField] private LEDStripController ledController;
     [SerializeField] private Light statusLight; // Optional Point Light for floor/chassis glow
-    
+
     [Header("Drive")]
     [SerializeField, Range(0f, 1f)] private float driveTurnMultiplier = 0.6f;
 
@@ -69,6 +69,7 @@ public class MustangRobotics : RebuiltRobotBase
         _aim = GetComponent<RebuiltAutoAimController>();
         _rb = GetComponent<Rigidbody>();
 
+        // Fallback flywheel RPM curve if no map is configured in the Inspector.
         if (flywheelInterpolation == null || flywheelInterpolation.interpolationMap == null || flywheelInterpolation.interpolationMap.Length == 0)
         {
             flywheelInterpolation = new RebuiltInterpolation(this, new DistanceValue[]
@@ -98,16 +99,15 @@ public class MustangRobotics : RebuiltRobotBase
             tofInterpolation.Initialize(this);
         }
 
-        Scheduler.AddSubsystems(Intake, HandleAutoAim, Shooter, Hopper, Climber);
+        Scheduler.AddSubsystems(Intake, HandleAutoAim, Shooter, Hopper);
         Scheduler.AddProtectedSystem(UpdateJoints, UpdateDriveSpeed, UpdateLights);
         Scheduler.AddLateRecursive(UpdatePids);
 
         intakeJoint.SetPid(intakePidConstants);
         _targetIntakeAngle = intakeStowedAngle;
         _intakeDeployed = false;
-        _intakeDeployed = false;
         _intakeStowed = false;
-        
+
         if (ledController == null)
         {
             ledController = GetComponent<LEDStripController>();
@@ -119,19 +119,17 @@ public class MustangRobotics : RebuiltRobotBase
         intakeJoint.UpdatePid(intakePidConstants);
     }
 
-    private void Climber()
-    {
-    }
-
     private void Intake()
     {
+        // Auto-deploy intake once at match start.
         if (!_intakeDeployed)
         {
             _intakeDeployed = true;
             _targetIntakeAngle = intakeDeployedAngle;
         }
 
-        if (RobotSpecial) // or RobotSpecial (V / Gamepad North)
+        // Stow toggle (V / Gamepad North); pressing Intake deploys again.
+        if (RobotSpecial)
         {
             _intakeStowed = true;
         }
@@ -142,18 +140,19 @@ public class MustangRobotics : RebuiltRobotBase
 
         if (_intakeStowed)
         {
-            _targetIntakeAngle = intakeStowedAngle; // -120
+            _targetIntakeAngle = intakeStowedAngle;
             intakeRollers.Stop();
             intakeReverseRollers.Stop();
         }
         else if (IntakeAction)
         {
-            _targetIntakeAngle = intakeDeployedAngle; // 0
+            _targetIntakeAngle = intakeDeployedAngle;
             intakeRollers.SetRpm(intakeRpm);
             intakeReverseRollers.SetRpm(-intakeRpm);
         }
         else if (WantsToShoot())
         {
+            // Run intake rollers slowly and ramp the pivot up to help feed game pieces.
             intakeRollers.SetRpm(intakeRpm * 0.5f);
             intakeReverseRollers.SetRpm(-intakeRpm * 0.5f);
 
@@ -194,6 +193,7 @@ public class MustangRobotics : RebuiltRobotBase
         float aimErr = _aim == null ? 0f : Mathf.Abs(_aim.GetRotationError());
         bool atSpeed = launcherRollers.AtSpeed();
 
+        // Use tighter tolerance to start feeding and wider hold tolerance to avoid chatter.
         if (!_isFeeding)
         {
             if (aimErr <= aimTolerance && farEnough && atSpeed)
@@ -255,9 +255,6 @@ public class MustangRobotics : RebuiltRobotBase
         flywheelInterpolation.SetCustomTarget(virtualTarget);
 
         float shooterSpeed = flywheelInterpolation.Interpolate();
-
-		//Debug.Log($"Distance: {flywheelInterpolation.Distance} | RPM: {shooterSpeed}");
-
         launcherRollers.SetRpm(shooterSpeed / 1.5f);
         launcherReverseRollers.SetRpm(-shooterSpeed / 1.5f);
     }
@@ -271,9 +268,7 @@ public class MustangRobotics : RebuiltRobotBase
         intakeJoint.SetTargetAngle(_targetIntakeAngle).withAxis(JointAxis.Z);
     }
 
-
-    
-        private void UpdateDriveSpeed()
+    private void UpdateDriveSpeed()
     {
         if (DriveController == null) return;
         bool isEnabled = BaseGameManager.Instance != null && BaseGameManager.Instance.RobotState == RobotState.Enabled;
@@ -281,7 +276,6 @@ public class MustangRobotics : RebuiltRobotBase
         DriveController.SetDriveMp(slowForShot ? sotmSettings.shootingDriveMultiplier : 1f);
         DriveController.SetTurnMp(driveTurnMultiplier);
     }
-    
 
     private bool WantsToShoot() => OuttakeAction || AutoPass || ManualShoot;
 
@@ -306,6 +300,7 @@ public class MustangRobotics : RebuiltRobotBase
         return Mathf.Max(0f, sotmSettings.timeOfFlight);
     }
 
+    // Two-pass velocity lead compensation for shooting on the move.
     private Vector3 GetCompensatedTarget(out bool isPass)
     {
         Vector3 baseTarget = GetBaseTarget(out isPass);
@@ -336,7 +331,8 @@ public class MustangRobotics : RebuiltRobotBase
 
         return virtualTarget;
     }
-    
+
+    // LEDs show Blue in the neutral zone, Green in valid hub shot range, and Red when too close.
     private void UpdateLights()
     {
         if (BaseGameManager.Instance == null || BaseGameManager.Instance.IsResetting)
@@ -371,6 +367,7 @@ public class MustangRobotics : RebuiltRobotBase
     {
         if (flywheelInterpolation == null) return float.MaxValue;
 
+        // Temporarily query the hub target without disturbing the active compensated target.
         Vector3 prevTarget = flywheelInterpolation.GetCurrentTarget();
         flywheelInterpolation.SetDefaultMap(DefaultMap.Hub);
         Vector3 hubPos = flywheelInterpolation.GetCurrentTarget();
@@ -382,5 +379,4 @@ public class MustangRobotics : RebuiltRobotBase
 
         return Vector3.Distance(origin, hubPos);
     }
-    
 }

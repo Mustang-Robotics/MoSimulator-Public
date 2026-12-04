@@ -17,6 +17,6 @@ MonoBehaviour:
   description: 
   previewImage: {fileID: 2800000, guid: 632947a8d0d93470c83b6f60e00a1eb8, type: 3}
   tags: []
-  visibility: 1
+  visibility: 0
   publishedFileId: 3850294444
   autoBumpPatchOnBuild: 1

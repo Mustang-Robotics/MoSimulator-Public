@@ -21,8 +21,8 @@ PrefabInstance:
     - target: {fileID: 6000603204863370303, guid: 4f6390b7332e92b43aee0cf7f4734f72,
         type: 3}
       propertyPath: m_text
-      value: Pressing "Robot Special" will store the intake. The robot will not fit
-        under the trench with the intake up.
+      value: Pressing "Robot Special" button will store the intake. The robot will
+        not fit under the trench with the intake up.
       objectReference: {fileID: 0}
     - target: {fileID: 6000603204863370303, guid: 4f6390b7332e92b43aee0cf7f4734f72,
         type: 3}
