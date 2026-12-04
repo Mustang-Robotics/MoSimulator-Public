@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Mustang Robotics
   m_EditorClassIdentifier: 
   modpackName: Mustang Robotics
-  modpackVersion: 1.0.0
+  modpackVersion: 1.0.4
   authorName: Lukas333
   description: 
-  thumbnail: {fileID: 0}
+  thumbnail: {fileID: 21300000, guid: 1ba5e7176778049bb9baa88eeaf24886, type: 3}
   robots:
   - {fileID: 11400000, guid: 4efdc92a387b24c909ae62ad5aad1468, type: 2}
