@@ -15,7 +15,7 @@ MonoBehaviour:
   modpack: {fileID: 11400000, guid: 8490deb8b85e1447e96a2adf2bce8569, type: 2}
   title: Mustang Robotics
   description: 
-  previewImage: {fileID: 2800000, guid: d60f3f0e90e114c8db560b1c68f7ea4d, type: 3}
+  previewImage: {fileID: 2800000, guid: 632947a8d0d93470c83b6f60e00a1eb8, type: 3}
   tags: []
   visibility: 1
   publishedFileId: 3850294444
